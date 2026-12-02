@@ -126,7 +126,7 @@ ul {
       rgba(7, 7, 9, 0.84),
       rgba(7, 7, 9, 0.94)
     ),
-    url("assets/event-light-trails.jpg");
+    url("event-light-trails.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -140,7 +140,7 @@ ul {
       rgba(7, 7, 9, 0.86),
       rgba(7, 7, 9, 0.95)
     ),
-    url("assets/archive-2-crowd.jpg");
+    url("archive-2-crowd.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -154,7 +154,7 @@ ul {
         rgba(7, 7, 9, 0.82) 22%,
         var(--color-obsidian) 55%
       ),
-      url("assets/event-light-trails.jpg");
+      url("event-light-trails.jpg");
     background-size: 100% auto;
     background-position: center top;
   }
@@ -166,7 +166,7 @@ ul {
         rgba(7, 7, 9, 0.82) 22%,
         var(--color-obsidian) 55%
       ),
-      url("assets/archive-2-crowd.jpg");
+      url("archive-2-crowd.jpg");
     background-size: 100% auto;
     background-position: center top;
   }
@@ -424,7 +424,7 @@ ul {
   overflow: hidden;
   border-bottom: 1px solid var(--border-hairline);
   background-color: var(--color-obsidian);
-  background-image: url("assets/hero-bg.jpg");
+  background-image: url("hero-bg.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -542,7 +542,7 @@ ul {
       rgba(252, 211, 77, 0.35),
       rgba(229, 169, 16, 0.25)
     ),
-    url("assets/event-light-trails.jpg");
+    url("event-light-trails.jpg");
   background-size: cover;
   background-position: center;
   -webkit-background-clip: text;
@@ -903,6 +903,97 @@ ul {
 }
 
 /* ==========================================================================
+   Section 03B: Featured Artists
+   ========================================================================== */
+
+.artists-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .artists-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .artists-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.artist-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: border-color 0.35s ease, transform 0.35s ease;
+}
+
+.artist-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-4px);
+}
+
+.artist-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  filter: contrast(1.04);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.artist-card:hover img {
+  transform: scale(1.05);
+}
+
+.artist-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(7, 7, 9, 0.94) 0%,
+    rgba(7, 7, 9, 0.42) 45%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.artist-meta {
+  position: relative;
+  z-index: 10;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.artist-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--color-gold);
+}
+
+.artist-name {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-text-white);
+}
+
+/* ==========================================================================
    Section 04: Strategic Vision
    ========================================================================== */
 
@@ -1170,6 +1261,81 @@ ul {
   padding-top: 24px;
   margin-top: 24px;
   border-top: 1px solid var(--border-hairline);
+}
+
+/* Brochure Download Bar */
+.brochure-bar {
+  padding: 28px 32px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(21, 21, 26, 0.96), rgba(15, 15, 18, 0.98));
+  border: 1px solid var(--border-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .brochure-bar {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.brochure-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brochure-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-gold);
+}
+
+.brochure-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-white);
+}
+
+.brochure-meta {
+  font-size: 0.8125rem;
+  color: var(--color-text-dim);
+}
+
+.brochure-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background-color: var(--color-gold);
+  color: #070709;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.brochure-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.brochure-btn:hover {
+  background-color: var(--color-gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -8px rgba(229, 169, 16, 0.45);
 }
 
 /* ==========================================================================
